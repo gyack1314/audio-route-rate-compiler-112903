@@ -1,0 +1,8 @@
+node speech source rate 2
+node echo delay 2 at rate 2
+node mix sum rate 2
+node room sink rate 1
+link speech -> mix
+link mix -> echo
+link echo -> mix
+link mix -> room allow downsample

@@ -1,0 +1,67 @@
+{
+  "input": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    0
+  ],
+  "targets": {
+    "big": {
+      "history": 6,
+      "methods": [
+        "drop",
+        "average"
+      ],
+      "maxDelayTicks": 2
+    },
+    "small": {
+      "history": 2,
+      "methods": [
+        "drop"
+      ],
+      "maxDelayTicks": 1
+    }
+  },
+  "alternates": {
+    "bad": {
+      "echoDelay": 0
+    },
+    "patched": {
+      "echoDelay": 4
+    },
+    "partial": {
+      "dropEcho": true
+    }
+  },
+  "events": [
+    [
+      "run",
+      "v1",
+      2
+    ],
+    [
+      "audible",
+      1
+    ],
+    [
+      "submit",
+      "patched",
+      "v2"
+    ],
+    [
+      "switchAt",
+      "v2",
+      2
+    ],
+    [
+      "continue",
+      3
+    ],
+    [
+      "compare",
+      "small"
+    ]
+  ]
+}
